@@ -1,0 +1,105 @@
+<div class="container mx-auto p-6">
+
+    <h1>Gestión Productos</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <form [formGroup]="productoForm">
+                <div class="mb-4">
+                    <label for="" class="block text-gray-700">Ingrese Nombre</label>
+                    <input type="text" formControlName="nombre" class="border py-2 px-2 rounded-md w-full"
+                        placeholder="Ingrese Nombre">
+                </div>
+                <div class="mb-4">
+                    <label for="" class="block text-gray-700">Ingrese Precio</label>
+                    <input type="number" formControlName="precio" class="border py-2 px-2 rounded-md w-full"
+                        placeholder="Ingrese Precio">
+                </div>
+                <div class="mb-4">
+                    <label for="" class="block text-gray-700">Ingrese Cantidad</label>
+                    <input type="number" formControlName="cantidad" class="border py-2 px-2 rounded-md w-full"
+                        placeholder="Ingrese cantidad">
+
+                </div>
+                <div class="mb-4">
+                    <label for="" class="block text-gray-700">Ingrese Imagen</label>
+                    <input type="text" formControlName="imagen" class="border py-2 px-2 rounded-md w-full"
+                        placeholder="Ingrese Imagen">
+                </div>
+                <label for="" class="block text-gray-700">Descripción</label>
+                <input type="text" formControlName="descripcion" class="border py-2 px-2 rounded-md w-full"
+                    placeholder="Ingrese Descripción">
+                <br>
+                {{ productoForm.valid }}
+                @if(productoForm.valid){
+                <button type="button" class="bg-blue-500 px-4 py-2 rounded text-white hover:bg-blue-700" (click)="funGuardarProducto()">Guardar
+                    Producto</button>
+                }
+            </form>
+
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="space-y-4">
+                <div>
+                    <p class="font-bold text-gray-700">NOMBRE:</p>
+                    <p class="text-gray-600"> {{ productoForm.value.nombre }}</p>
+                </div>
+                <div>
+                    <p class="font-bold text-gray-700">PRECIO:</p>
+
+                    <p> {{ productoForm.value.precio }}</p>
+
+                </div>
+            </div>
+            <br>
+            <div>
+                <p class="font-bold text-gray-700">CANTIDAD: </p>
+                <p>{{ productoForm.value.cantidad }}</p>
+            </div>
+            <div>
+                <p class="font-bold text-gray-700">IMAGEN: </p>
+
+                <p><img [src]="productoForm.value.imagen" alt="" width="100px"></p>
+            </div>
+            <div>
+                <p class="font-bold text-gray-700">DESC: </p>
+                <p>{{ productoForm.value.descripcion }}</p>
+            </div>
+        </div>
+    </div>
+
+    <table class="min-w-full bg-white border border-gray-300 rounded-md">
+        <thead>
+            <tr class="text-left bg-gray-100">
+                <th class="py-2 px-4 text-sm font-medium text-gray-700">Nombre</th>
+                <th class="py-2 px-4 text-sm font-medium text-gray-700">Precio</th>
+                <th class="py-2 px-4 text-sm font-medium text-gray-700">Cantidad</th>
+                <th class="py-2 px-4 text-sm font-medium text-gray-700">Imagen</th>
+                <th class="py-2 px-4 text-sm font-medium text-gray-700">Descripción</th>
+                <th class="py-2 px-4 text-sm font-medium text-gray-700">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (item of productos(); track $index) {
+                <tr>
+                    <td class="py-2 px-4 text-sm text-gray-700">{{ item.nombre }}</td>
+                    <td class="py-2 px-4 text-sm text-gray-700">{{ item.precio }}</td>
+                    <td class="py-2 px-4 text-sm text-gray-700">{{ item.cantidad }}</td>
+                    <td class="py-2 px-4 text-sm text-gray-700">
+                        <img [src]="item.imagen" alt="" width="100px">
+                    </td>
+                    <td class="py-2 px-4 text-sm text-gray-700">{{ item.descripcion }}</td>
+                    <td class="py-2 px-4 text-sm text-gray-700">
+                        <button class="bg-yellow-500 px-2 py-2 text-white m-1 rounded">editar</button>
+                        <button class="bg-red-500 px-2 py-2 text-white m-1" rounded>eliminar</button>
+                    </td>
+                </tr>
+
+            }
+            
+        </tbody>
+
+    </table>
+
+
+</div>
